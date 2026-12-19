@@ -1,0 +1,266 @@
+/* Styles of the course website. Every color is a variable of worlds/tokens.css. The look is
+   that of the slides: paper ground, Source Serif 4 for headings and titles, Source Sans 3 for
+   text, gray for what is secondary, thin rules, and each module's color as a quiet accent.
+   The interactives run inside #stage and bring their own styles, so apart from the resets
+   every rule here names the part of the page that it is for. */
+:root {
+  --serif: 'Source Serif 4', Palatino, Georgia, serif;
+  --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --font: var(--sans);
+  --link: var(--ink);
+  --under: color-mix(in srgb, var(--ink) 32%, transparent);
+  /* the columns of the lecture list */
+  --c-n: 2.4rem; --c-hw: 16rem; --c-slides: 5.5rem; --c-gap: 1.8rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); }
+p, ul, ol, dl, dd, figure, h1, h2, h3, h4, h5 { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--under); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible, .pg-pick label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.pg-wrap { width: min(1120px, 100% - 3rem); margin: 0 auto; }
+.pg-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pg-skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: .5rem .9rem; background: var(--paper); border: 1px solid var(--accent); border-radius: 4px; }
+.pg-skip:focus { top: .75rem; }
+[hidden] { display: none !important; }
+/* Page headings only: the interactives in #stage keep their own type. */
+.pg-top h1, main > section h2, .pg-about h1, .pg-title { font-family: var(--serif); font-weight: 600; }
+.pg-hw b, .pg-grades b, #syllabus b, .pg-q { font-weight: 600; }
+.pg-label { font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+
+/* The Slides link: a quiet outlined label, not a filled button. */
+.pg-slides { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 4px; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--ink); background: var(--paper); }
+.pg-slides:hover { border-color: var(--ink); }
+
+/* --- top ------------------------------------------------------------------- */
+.pg-top { padding: 1rem 0 2.6rem; border-bottom: 1px solid var(--line); }
+.pg-topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; font-size: .92rem; color: var(--muted); }
+.pg-topline a { color: inherit; }
+.pg-top nav { display: flex; gap: 0 1.5rem; }
+.pg-top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.pg-top nav a:hover { text-decoration: underline; text-decoration-color: var(--under); }
+.pg-top h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.15; letter-spacing: -.012em; margin: 2.2rem 0 .8rem; text-wrap: balance; }
+.pg-lead { font-size: 1.15rem; line-height: 1.5; max-width: 38em; }
+
+/* --- sections ---------------------------------------------------------------- */
+main > section { padding-top: 3.6rem; scroll-margin-top: .5rem; }
+main > section h2 { font-size: 1.65rem; line-height: 1.2; letter-spacing: -.008em; }
+.pg-overview { max-width: 44em; margin-top: .7rem; }
+.pg-hint { max-width: 46em; margin-top: .6rem; color: var(--muted); }
+
+/* --- syllabus ----------------------------------------------------------------- */
+#syllabus dl { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+#syllabus dl > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: .3rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+#syllabus dt { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
+#syllabus dd { max-width: 44em; }
+#syllabus dd li + li, .pg-grades li + li { margin-top: .45rem; }
+#syllabus dd .pg-note { margin-top: .6rem; color: var(--muted); }
+.pg-refs { color: var(--muted); font-size: .92rem; white-space: nowrap; margin-left: .2rem; }
+.pg-refs a { color: var(--muted); }
+
+/* --- lectures: the header, the date choice and the module overview --------------- */
+.pg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; }
+.pg-pick { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .2rem; font-size: .92rem; }
+.pg-pick legend { float: left; padding: 0 .5rem 0 0; color: var(--muted); }
+.pg-pick label { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 .55rem; color: var(--muted); cursor: pointer; border-bottom: 1.5px solid transparent; }
+.pg-pick label + label::before { content: "·"; position: absolute; left: -.2rem; color: var(--line); }
+.pg-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.pg-pick label:has(:checked) { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.pg-pick label:hover { color: var(--ink); }
+
+.pg-map { display: flex; gap: .9rem; margin-top: 1.6rem; }
+.pg-map a { flex: 1 1 0; min-width: 0; min-height: 44px; border-top: 2px solid color-mix(in srgb, var(--m) 70%, var(--paper)); padding-top: .45rem; font-size: .9rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.pg-map a:hover { border-top-color: var(--m); text-decoration: underline; text-decoration-color: var(--m); text-underline-offset: .2em; }
+
+/* --- lectures: the list ----------------------------------------------------------- */
+.pg-part { font-size: 1.4rem; line-height: 1.25; margin-top: 3rem; }
+.pg-part small, .pg-mod small { display: block; font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.pg-mod { scroll-margin-top: .5rem; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; margin-top: 1.8rem; padding-bottom: .45rem; border-bottom: 1px solid var(--m); }
+.pg-mod small { display: inline; margin-right: .5rem; }
+
+/* A row: the number (and the date, once a section is chosen), the lecture, its homework. */
+.pg-row { display: grid; grid-template-columns: var(--c-n) minmax(0, 1fr) var(--c-hw); grid-template-areas: "n main hw" "w main hw"; grid-template-rows: auto 1fr; column-gap: var(--c-gap); padding: .85rem var(--c-slides) .85rem 0; }
+.pg-n { grid-area: n; font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.4; color: var(--m); font-variant-numeric: tabular-nums; }
+.pg-when { grid-area: w; display: none; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-main { grid-area: main; }
+.pg-hwcell { grid-area: hw; font-size: .9rem; line-height: 1.4; }
+.pg-title { display: block; font-size: 1.12rem; line-height: 1.4; }
+.pg-sub { display: block; margin-top: .15rem; font-size: .93rem; line-height: 1.45; color: var(--muted); max-width: 46em; }
+.pg-prelim { display: block; color: var(--muted); font-size: .88rem; }
+.pg-prelim + .pg-hw { margin-top: .3rem; }
+.pg-hw { display: block; }
+.pg-hw + .pg-hw { margin-top: .35rem; }
+.pg-hw b { font-weight: 600; }
+.pg-hw-when, .pg-hw > .pg-nodate { color: var(--muted); }
+.pg-hw time { white-space: nowrap; }
+.pg-hw .pg-d { color: var(--muted); }
+.pg-back { text-align: right; margin-top: .45rem; font-size: .86rem; color: var(--muted); }
+.pg-back a { color: inherit; }
+
+.pg-lec { position: relative; border-bottom: 1px solid var(--line); scroll-margin-top: .5rem; }
+.pg-lec summary { cursor: pointer; list-style: none; }
+.pg-lec summary::-webkit-details-marker { display: none; }
+.pg-lec summary:hover .pg-title { text-decoration: underline; text-decoration-color: var(--under); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* the mark that a row opens: a small chevron after the title */
+.pg-nb { white-space: nowrap; }
+.pg-nb::after { content: ""; display: inline-block; width: .38em; height: .38em; margin: 0 0 .2em .55em; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); vertical-align: middle; }
+details[open] > summary .pg-nb::after { transform: rotate(225deg); margin-bottom: -.05em; }
+.pg-lec > .pg-slides { position: absolute; top: .8rem; right: 0; }
+.pg-lec:target > details > summary { box-shadow: -.9rem 0 0 -.75rem var(--accent); }
+
+/* The description that opens. */
+.pg-desc { display: flow-root; padding: .1rem var(--c-slides) 1.5rem calc(var(--c-n) + var(--c-gap)); }
+.pg-q { font-weight: 600; font-size: 1.08rem; line-height: 1.4; max-width: 38em; }
+.pg-desc figure { float: right; width: 240px; margin: .3rem 0 .6rem 1.8rem; }
+.pg-desc figure :is(img, svg) { display: block; width: 100%; height: auto; border-radius: 2px; }
+.pg-desc figure:has(svg) { width: 260px; }
+.pg-fact { margin-top: .5rem; max-width: 40em; }
+.pg-guess { margin-top: .5rem; font-size: .92rem; color: var(--muted); }
+.pg-reading { margin-top: .6rem; font-size: .95rem; }
+.pg-reading span { color: var(--muted); }
+.pg-plays { clear: both; padding-top: 1.1rem; }
+.pg-plays ul { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; margin-top: .45rem; }
+.pg-plays li { width: 11.5rem; }
+.pg-plays a { display: block; font-size: .9rem; line-height: 1.35; text-decoration: none; }
+.pg-plays img { display: block; width: 100%; height: auto; margin-bottom: .35rem; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); }
+.pg-plays a:hover span { text-decoration: underline; text-decoration-color: var(--under); text-underline-offset: .2em; }
+
+/* Days without a lecture: midterm, final exam, spare sessions, spring break. */
+.pg-event { border-bottom: 1px solid var(--line); scroll-margin-top: .5rem; }
+.pg-event .pg-row { padding-block: .6rem; font-size: .95rem; }
+.pg-event b { font-weight: 600; }
+.pg-event .pg-main > span { color: var(--muted); margin-left: .35rem; }
+.pg-event:target .pg-row { box-shadow: -.9rem 0 0 -.75rem var(--accent); }
+
+/* Dates of one section, once it is chosen (site/page.js sets data-section). */
+.pg-d { display: none; }
+[data-section] :is(.pg-row, .pg-desc) { --c-n: 5.6rem; }
+[data-section] .pg-when { display: block; }
+[data-section="0"] .pg-d[data-s="0"], [data-section="1"] .pg-d[data-s="1"], [data-section] .pg-d.pg-any { display: block; }
+[data-section] .pg-nodate { display: none; }
+[data-section="0"] .pg-only-1, [data-section="1"] .pg-only-0 { display: none; }
+.pg-hw .pg-d { margin-top: .05rem; }
+
+/* --- interactives: one row across the whole window, by module ------------------------
+   The row starts at the page's column and runs to the right edge of the window, so the next
+   card is cut off there; a soft fade at that edge, arrow buttons and the line with its counter
+   under the row show that there is more. Nothing moves until someone scrolls. */
+#interactives .pg-head { align-items: center; }
+.pg-concept { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--muted); }
+.pg-concept select { font: inherit; color: var(--ink); min-height: 36px; max-width: 15rem; padding: 0 1.7rem 0 .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236A6A72' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right .6rem center / .6rem; appearance: none; cursor: pointer; }
+.pg-concept select:hover { border-color: var(--muted); }
+.pg-concept select:focus-visible, .pg-filter button:focus-visible, .pg-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pg-filter { margin-top: .4rem; font-size: .92rem; color: var(--muted); }
+.pg-filter:has(span:empty) { margin: 0; }
+.pg-filter button { min-height: 30px; padding: 0 .65rem; margin-left: .4rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: 600 .85rem var(--sans); cursor: pointer; }
+
+.pg-shelf { --edge: max(1.5rem, calc((100% - 1120px) / 2)); --card-w: clamp(280px, 37vw, 560px); --gap: 1.6rem; --fade: min(5rem, var(--edge)); position: relative; margin-top: 1.5rem; }
+.pg-car { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding: .3rem 0 .8rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; --fl: 0px; --fr: var(--fade); -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
+.pg-car.pg-js { scrollbar-width: none; cursor: grab; }
+.pg-car.pg-js::-webkit-scrollbar { display: none; }
+.pg-car.pg-left { --fl: var(--fade); }
+.pg-car.pg-end { --fr: 0px; }
+.pg-car.pg-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.pg-car.pg-drag a { pointer-events: none; }
+.pg-car:focus-visible { outline: none; }
+.pg-car:focus-visible .pg-groups { outline: 2px solid var(--accent); outline-offset: .3rem; border-radius: 4px; }
+.pg-groups { display: flex; gap: calc(var(--gap) * 2); width: max-content; padding-inline: var(--edge); }
+.pg-group-label { margin-bottom: .9rem; padding-bottom: .4rem; border-bottom: 1px solid color-mix(in srgb, var(--m) 55%, var(--line)); font-family: var(--serif); font-size: 1rem; font-weight: 600; }
+.pg-group-label small { margin-right: .45rem; font: 600 .8rem var(--sans); letter-spacing: .02em; color: var(--muted); }
+.pg-cards { display: flex; gap: var(--gap); }
+.pg-card { position: relative; flex: none; width: var(--card-w); scroll-snap-align: start; display: flex; flex-direction: column; }
+.pg-card > img, .pg-noshot { display: block; width: 100%; height: auto; aspect-ratio: 15 / 7; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); -webkit-user-drag: none; }
+.pg-card:hover > img { border-color: color-mix(in srgb, var(--muted) 70%, var(--line)); box-shadow: 0 2px 12px rgb(24 24 27 / .06); }
+.pg-card:has(h3 a:focus-visible) > img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pg-card h3 { margin-top: .85rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.pg-card h3 a { text-decoration: none; outline: none; }
+.pg-card h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
+.pg-card:hover h3 a { text-decoration: underline; text-decoration-color: var(--under); text-underline-offset: .2em; }
+.pg-does { margin-top: .3rem; font-size: .95rem; line-height: 1.45; color: var(--muted); max-width: 34em; }
+.pg-from { margin-top: .45rem; font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: color-mix(in srgb, var(--m) 70%, var(--muted)); }
+.pg-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+.pg-chip { display: inline-block; padding: .05rem .55rem; border: 1px solid color-mix(in srgb, var(--m) 20%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--m) 6%, var(--paper)); color: color-mix(in srgb, var(--m) 35%, var(--ink)); font: 500 .78rem/1.5 var(--sans); pointer-events: none; }
+button.pg-chip { position: relative; z-index: 1; pointer-events: auto; cursor: pointer; }
+button.pg-chip:hover { border-color: color-mix(in srgb, var(--m) 55%, var(--line)); }
+button.pg-chip[aria-pressed="true"] { border-color: var(--m); background: color-mix(in srgb, var(--m) 14%, var(--paper)); }
+/* The arrows sit over the middle of the pictures: one in the left margin, one at the right edge. */
+.pg-arrow { position: absolute; z-index: 2; top: calc(.3rem + 2.35rem + var(--card-w) * 7 / 30); translate: 0 -50%; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--ink); box-shadow: 0 1px 4px rgb(24 24 27 / .08); cursor: pointer; }
+.pg-arrow:hover { border-color: var(--muted); }
+.pg-arrow[data-step="-1"] { left: max(.5rem, calc(var(--edge) - 4rem)); }
+.pg-arrow[data-step="1"] { right: max(.5rem, calc(var(--edge) - 4rem)); }
+.pg-under { display: flex; align-items: center; gap: 1.2rem; margin-top: .2rem; }
+.pg-track { position: relative; flex: 1; height: 2px; background: var(--line); border-radius: 1px; }
+.pg-track span { position: absolute; top: 0; bottom: 0; left: 0; background: color-mix(in srgb, var(--ink) 60%, var(--paper)); border-radius: 1px; }
+.pg-count { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* --- grading, footer --------------------------------------------------------- */
+.pg-grades { margin-top: 1.2rem; max-width: 44em; padding-top: 1rem; border-top: 1px solid var(--line); }
+footer { margin-top: 3rem; padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+footer a { color: inherit; }
+
+/* --- a page with one interactive --------------------------------------------- */
+.pg-bar { border-bottom: 1px solid var(--line); font-size: .92rem; }
+.pg-bar .pg-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: .2rem 0; }
+.pg-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.pg-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .3rem 2.5rem; align-items: baseline; margin: 1.6rem 0 1.2rem; }
+.pg-about > * { max-width: 46em; }
+.pg-about h1 { font-size: 1.65rem; line-height: 1.2; }
+#stage[aria-busy] { min-height: 565px; } /* keeps the place while the interactive loads */
+#stage { font-size: 22px; line-height: 1.4; }
+.pg-after { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); display: grid; gap: .45rem; justify-items: start; }
+.pg-after .pg-label { margin-top: .5rem; }
+.pg-after .pg-q a { color: inherit; }
+.pg-after li { padding: .2rem 0; }
+
+@media (max-width: 1000px) {
+  /* The homework folds under the lecture. */
+  :is(.pg-row, .pg-desc), [data-section] :is(.pg-row, .pg-desc) { --c-n: 2.1rem; }
+  .pg-row { grid-template-columns: var(--c-n) minmax(0, 1fr); grid-template-areas: "n w" "n main" "n hw"; grid-template-rows: none; padding-right: 0; }
+  .pg-when { margin-bottom: .1rem; }
+  .pg-hwcell:not(:empty) { margin-top: .45rem; }
+  .pg-hw b { display: inline; margin-right: .3rem; }
+  .pg-lec:has(> .pg-slides) .pg-main::before { content: ""; float: right; width: 4.6rem; height: 1.8rem; }
+  [data-section] .pg-lec:has(> .pg-slides) .pg-main::before { display: none; }
+  .pg-desc { padding-right: 0; padding-left: calc(var(--c-n) + var(--c-gap)); }
+  .pg-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem 1rem; }
+  .pg-map a { display: flex; align-items: center; min-height: 40px; border-top: 0; border-left: 2px solid color-mix(in srgb, var(--m) 70%, var(--paper)); padding: .2rem 0 .2rem .6rem; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .pg-wrap { width: calc(100% - 2rem); }
+  .pg-top { padding-bottom: 2rem; }
+  .pg-top h1 { margin-top: 1.4rem; }
+  .pg-lead { font-size: 1.06rem; }
+  main > section { padding-top: 2.8rem; }
+  #syllabus dl > div { grid-template-columns: minmax(0, 1fr); }
+  .pg-refs { white-space: normal; }
+  .pg-row, [data-section] .pg-row { --c-gap: .9rem; --c-n: 1.8rem; }
+  .pg-desc { padding-left: 0; }
+  .pg-desc figure { width: 42%; margin: .3rem 0 .5rem 1rem; }
+  .pg-desc figure:has(svg) { float: none; width: 100%; max-width: 300px; margin: .6rem 0; }
+  .pg-plays li { width: calc(50% - .6rem); }
+  .pg-shelf { --edge: 1rem; --card-w: 80vw; --gap: 1rem; }
+  .pg-groups { gap: 1.6rem; }
+  .pg-concept { flex: 1 0 100%; }
+  .pg-concept select { flex: 1; max-width: none; }
+  .pg-arrow { width: 40px; height: 40px; }
+  .pg-map { grid-template-columns: minmax(0, 1fr); }
+  .pg-about { grid-template-columns: minmax(0, 1fr); }
+  #stage[aria-busy] { min-height: 760px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { font-size: 10pt; }
+  .pg-wrap { width: 100%; }
+  .pg-top nav, .pg-map, .pg-pick, .pg-skip, .pg-bar, .pg-back, #interactives, .pg-plays, .pg-slides, .pg-nb::after { display: none !important; }
+  .pg-top { padding-bottom: 1rem; }
+  main > section { padding-top: 1.2rem; }
+  .pg-part, .pg-mod { break-after: avoid; }
+  .pg-lec, .pg-event, #syllabus dl > div { break-inside: avoid; }
+  .pg-row { padding-right: 0; }
+  .pg-desc { padding-right: 0; }
+  .pg-desc figure { width: 140px; }
+  a { color: inherit; text-decoration: none; }
+}

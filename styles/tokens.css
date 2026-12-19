@@ -1,0 +1,60 @@
+/* Printed-paper color tokens shared across slides, figures, and companion web pages.
+   Two colors carry semantic meaning in equations and figures:
+     teal  target value, reward, goal, positive outcome
+     rust  risk, cost, opponent, error, constraint violation
+   Blue marks structural position and selection. Everything else is ink on paper.
+   Lightness and hue separation were verified for color vision deficiencies and
+   washed-out lecture-hall projectors. */
+
+:root {
+  --paper: #F8F7F4;
+  --ink: #18181B;
+  --muted: #6A6A72;
+  --line: #D6D3CB;
+  --panel: #EFEDE7;
+  --quote-bg: #FCFBF9;
+  --answer-border: #A9A69D;
+
+  --teal: #107E77;
+  --rust: #B4441F;
+  --blue: #214789;
+  --teal-soft: #CEE6DC;
+  --rust-soft: #EFC6B1;
+  --blue-soft: #B8CFEF;
+
+  /* Semantic aliases for embedded interactive widgets and diagrams */
+  --accent: var(--blue);
+  --accent-soft: var(--blue-soft);
+  --agent: var(--ink);
+  --value: var(--teal);
+  --good: var(--teal);
+  --bad: var(--rust);
+  --belief: var(--rust);
+  --other: var(--rust);
+  --search: var(--blue);
+  --data: var(--blue);
+  --ground: #F1F0EB;
+  --wall: #CFCBC1;
+
+  --slidev-theme-primary: var(--blue);
+}
+
+html.dark {
+  --paper: #161618;
+  --ink: #EEEDE8;
+  --muted: #9E9EA8;
+  --line: #32323A;
+  --panel: #212126;
+  --quote-bg: #1C1C20;
+  --answer-border: #555562;
+
+  --teal: #3CC6BA;
+  --rust: #F0805A;
+  --blue: #78A8F5;
+  --teal-soft: #1B3B38;
+  --rust-soft: #44251B;
+  --blue-soft: #1E314F;
+
+  --ground: #1D1D21;
+  --wall: #3D3D45;
+}
